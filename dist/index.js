@@ -1,5 +1,6 @@
 import { mappingAlphabet } from './mapping.js';
 export default function cyrillicToLatin(input, language) {
+    var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q;
     let newString = '';
     if (language === 'bul') {
         input = input.replace(/ия(?=$|[\s.,])/gi, 'ia');
@@ -22,48 +23,75 @@ export default function cyrillicToLatin(input, language) {
         input = input.replace(/(?<!\S)Е/g, 'Ye');
         input = input.replace(/(?<!\S)е/g, 'ye');
     }
+    if (language === 'tat') {
+        input = input.replace(/[А-Яа-яӘәӨөҮүҖҗҢңҺһ]+/g, (word) => {
+            const hasBackVowel = /[АаОоУуЫыЯяЮю]/.test(word);
+            const hasFrontVowel = /[ӘәЕеЁёИиӨөҮүЭэ]/.test(word);
+            const hasHardConsonants = hasBackVowel && !hasFrontVowel;
+            let transliteratedWord = word
+                .replace(/Г(?=[Ьь])/g, 'G')
+                .replace(/г(?=[Ьь])/g, 'g')
+                .replace(/К(?=[Ьь])/g, 'K')
+                .replace(/к(?=[Ьь])/g, 'k')
+                .replace(/Г(?=[Ъъ])/g, 'Ğ')
+                .replace(/г(?=[Ъъ])/g, 'ğ')
+                .replace(/К(?=[Ъъ])/g, 'Q')
+                .replace(/к(?=[Ъъ])/g, 'q');
+            if (hasHardConsonants) {
+                transliteratedWord = transliteratedWord
+                    .replace(/Г/g, 'Ğ')
+                    .replace(/г/g, 'ğ')
+                    .replace(/К/g, 'Q')
+                    .replace(/к/g, 'q');
+            }
+            return transliteratedWord;
+        });
+    }
     for (const char of input) {
         if (language === 'alalc') {
-            newString += mappingAlphabet.alalc[char] || char;
+            newString += (_a = mappingAlphabet.alalc[char]) !== null && _a !== void 0 ? _a : char;
         }
         else if (language === 'aze') {
-            newString += mappingAlphabet.azerbaijani[char] || char;
+            newString += (_b = mappingAlphabet.azerbaijani[char]) !== null && _b !== void 0 ? _b : char;
         }
         else if (language === 'bul') {
-            newString += mappingAlphabet.bulgarian[char] || char;
+            newString += (_c = mappingAlphabet.bulgarian[char]) !== null && _c !== void 0 ? _c : char;
         }
         else if (language === 'cnr') {
-            newString += mappingAlphabet.montenegrin[char] || char;
+            newString += (_d = mappingAlphabet.montenegrin[char]) !== null && _d !== void 0 ? _d : char;
         }
         else if (language === 'isv') {
-            newString += mappingAlphabet.interslavic[char] || char;
+            newString += (_e = mappingAlphabet.interslavic[char]) !== null && _e !== void 0 ? _e : char;
         }
         else if (language === 'kaz') {
-            newString += mappingAlphabet.kazakh[char] || char;
+            newString += (_f = mappingAlphabet.kazakh[char]) !== null && _f !== void 0 ? _f : char;
         }
         else if (language === 'mkd') {
-            newString += mappingAlphabet.macedonian[char] || char;
+            newString += (_g = mappingAlphabet.macedonian[char]) !== null && _g !== void 0 ? _g : char;
         }
         else if (language === 'mon') {
-            newString += mappingAlphabet.mongolian[char] || char;
+            newString += (_h = mappingAlphabet.mongolian[char]) !== null && _h !== void 0 ? _h : char;
         }
         else if (language === 'rus' || language === 'bel') {
-            newString += mappingAlphabet.russian[char] || char;
+            newString += (_j = mappingAlphabet.russian[char]) !== null && _j !== void 0 ? _j : char;
         }
         else if (language === 'srp') {
-            newString += mappingAlphabet.serbian[char] || char;
+            newString += (_k = mappingAlphabet.serbian[char]) !== null && _k !== void 0 ? _k : char;
+        }
+        else if (language === 'tat') {
+            newString += (_l = mappingAlphabet.tatar[char]) !== null && _l !== void 0 ? _l : char;
         }
         else if (language === 'tuk') {
-            newString += mappingAlphabet.turkmen[char] || char;
+            newString += (_m = mappingAlphabet.turkmen[char]) !== null && _m !== void 0 ? _m : char;
         }
         else if (language === 'ukr') {
-            newString += mappingAlphabet.ukrainian[char] || char;
+            newString += (_o = mappingAlphabet.ukrainian[char]) !== null && _o !== void 0 ? _o : char;
         }
         else if (language === 'uzb') {
-            newString += mappingAlphabet.uzbek[char] || char;
+            newString += (_p = mappingAlphabet.uzbek[char]) !== null && _p !== void 0 ? _p : char;
         }
         else {
-            newString += mappingAlphabet.iso9[char] || char;
+            newString += (_q = mappingAlphabet.iso9[char]) !== null && _q !== void 0 ? _q : char;
         }
     }
     if (language === 'rus' || language === 'bel') {

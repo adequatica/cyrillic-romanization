@@ -17,6 +17,7 @@ However, ISO 9 is rarely used in practice because it has unusual diacritical let
 - For **Russian and Belarusian**, [GOST 7.79-2000 (B)](https://en.wikipedia.org/wiki/GOST_7.79-2000) is used;
 - An additional [ALA-LC romanization](https://en.wikipedia.org/wiki/ALA-LC_romanization_for_Russian) system is supported for Russian;
 - The **Turkmen** transliteration uses contemporary conventional letter symbols (1999);
+- The **Tatar** transliteration uses a table from the Law on the use of the Tatar language as the state language of the Republic of Tatarstan (2012);
 - The **Ukrainian** Cyrillic alphabet is transliterated into Latin by the Ukrainian national system based on [BGN/PCGN 2019](https://en.wikipedia.org/wiki/BGN/PCGN_romanization);
 - For **Uzbek** romanization, the [Latin-based alphabet](https://en.wikipedia.org/wiki/Uzbek_alphabet#Modern_Latin_alphabet) is used (proposed version from 2023).
 
@@ -63,6 +64,7 @@ cyrillicToLatin(
 10. `mon` — Mongolian language;
 11. `rus` — Russian language;
 12. `srp` — Serbian language;
-13. `tuk` — Turkmen language;
-14. `ukr` — Ukrainian language;
-15. `uzb` — Uzbek language.
+13. `tat` — Tatar language;
+14. `tuk` — Turkmen language;
+15. `ukr` — Ukrainian language;
+16. `uzb` — Uzbek language.

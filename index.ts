@@ -16,6 +16,7 @@ export default function cyrillicToLatin(
     | 'mon'
     | 'rus'
     | 'srp'
+    | 'tat'
     | 'tuk'
     | 'ukr'
     | 'uzb',
@@ -55,37 +56,70 @@ export default function cyrillicToLatin(
     input = input.replace(/(?<!\S)е/g, 'ye');
   }
 
+  if (language === 'tat') {
+    input = input.replace(/[А-Яа-яӘәӨөҮүҖҗҢңҺһ]+/g, (word) => {
+      const hasBackVowel = /[АаОоУуЫыЯяЮю]/.test(word);
+      const hasFrontVowel = /[ӘәЕеЁёИиӨөҮүЭэ]/.test(word);
+      const hasHardConsonants = hasBackVowel && !hasFrontVowel;
+
+      // Cyrillic does not distinguish g/ğ and k/q. The Latin alphabet does:
+      // native Tatar words with back vowels use ğ and q, while words with
+      // front vowels use g and k. Ъ and Ь explicitly override this rule.
+      let transliteratedWord = word
+        .replace(/Г(?=[Ьь])/g, 'G')
+        .replace(/г(?=[Ьь])/g, 'g')
+        .replace(/К(?=[Ьь])/g, 'K')
+        .replace(/к(?=[Ьь])/g, 'k')
+        .replace(/Г(?=[Ъъ])/g, 'Ğ')
+        .replace(/г(?=[Ъъ])/g, 'ğ')
+        .replace(/К(?=[Ъъ])/g, 'Q')
+        .replace(/к(?=[Ъъ])/g, 'q');
+
+      if (hasHardConsonants) {
+        transliteratedWord = transliteratedWord
+          .replace(/Г/g, 'Ğ')
+          .replace(/г/g, 'ğ')
+          .replace(/К/g, 'Q')
+          .replace(/к/g, 'q');
+      }
+
+      return transliteratedWord;
+    });
+  }
+
   for (const char of input) {
     if (language === 'alalc') {
-      newString += mappingAlphabet.alalc[char] || char;
+      newString += mappingAlphabet.alalc[char] ?? char;
     } else if (language === 'aze') {
-      newString += mappingAlphabet.azerbaijani[char] || char;
+      newString += mappingAlphabet.azerbaijani[char] ?? char;
     } else if (language === 'bul') {
       // "-ия" exception was replaced with "-ia" in the previous condition;
       // thus, Latin characters are not affected by this transformation
-      newString += mappingAlphabet.bulgarian[char] || char;
+      newString += mappingAlphabet.bulgarian[char] ?? char;
     } else if (language === 'cnr') {
-      newString += mappingAlphabet.montenegrin[char] || char;
+      newString += mappingAlphabet.montenegrin[char] ?? char;
     } else if (language === 'isv') {
-      newString += mappingAlphabet.interslavic[char] || char;
+      newString += mappingAlphabet.interslavic[char] ?? char;
     } else if (language === 'kaz') {
-      newString += mappingAlphabet.kazakh[char] || char;
+      newString += mappingAlphabet.kazakh[char] ?? char;
     } else if (language === 'mkd') {
-      newString += mappingAlphabet.macedonian[char] || char;
+      newString += mappingAlphabet.macedonian[char] ?? char;
     } else if (language === 'mon') {
-      newString += mappingAlphabet.mongolian[char] || char;
+      newString += mappingAlphabet.mongolian[char] ?? char;
     } else if (language === 'rus' || language === 'bel') {
-      newString += mappingAlphabet.russian[char] || char;
+      newString += mappingAlphabet.russian[char] ?? char;
     } else if (language === 'srp') {
-      newString += mappingAlphabet.serbian[char] || char;
+      newString += mappingAlphabet.serbian[char] ?? char;
+    } else if (language === 'tat') {
+      newString += mappingAlphabet.tatar[char] ?? char;
     } else if (language === 'tuk') {
-      newString += mappingAlphabet.turkmen[char] || char;
+      newString += mappingAlphabet.turkmen[char] ?? char;
     } else if (language === 'ukr') {
-      newString += mappingAlphabet.ukrainian[char] || char;
+      newString += mappingAlphabet.ukrainian[char] ?? char;
     } else if (language === 'uzb') {
-      newString += mappingAlphabet.uzbek[char] || char;
+      newString += mappingAlphabet.uzbek[char] ?? char;
     } else {
-      newString += mappingAlphabet.iso9[char] || char;
+      newString += mappingAlphabet.iso9[char] ?? char;
     }
   }
 

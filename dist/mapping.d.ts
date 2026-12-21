@@ -13,6 +13,7 @@ type Alphabet = {
     montenegrin: CharMap;
     russian: CharMap;
     serbian: CharMap;
+    tatar: CharMap;
     turkmen: CharMap;
     ukrainian: CharMap;
     uzbek: CharMap;

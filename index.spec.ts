@@ -89,6 +89,19 @@ test('Should return transliteration for Serbian lanuage', () => {
   expect(result).toBe('Ovaj veb sajt koristi kolačiće');
 });
 
+test('Should return transliteration for Tatar language', () => {
+  const result = cyrillicToLatin(
+    'Дөньядан шагыйрь икәнеңне яшер, дустым, яшер.',
+    'tat',
+  );
+  expect(result).toBe('Dönyadan şağıyr ikäneñne yaşer, dustım, yaşer.');
+});
+
+test('Should return transliteration in case of disambiguations in Tatar language', () => {
+  const result = cyrillicToLatin('Вәгъдә пакь', 'tat');
+  expect(result).toBe('Wäğdä pak');
+});
+
 test('Should return transliteration for Turkmen lanuage', () => {
   const result = cyrillicToLatin(
     'Хемме адамлар өз мертебеси ве хукуклары боюнча дең ягдайда дүнйә инйәрлер',
