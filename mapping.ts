@@ -77,6 +77,8 @@ export const mappingAlphabet: Alphabet = {
     ӂ: 'z̆',
     З: 'Z',
     з: 'z',
+    Ҙ: 'Z̧',
+    ҙ: 'z̧',
     Ӟ: 'Z̈',
     ӟ: 'z̈',
     Ӡ: 'Ź',

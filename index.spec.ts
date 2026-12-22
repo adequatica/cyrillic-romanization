@@ -91,13 +91,13 @@ test('Should return transliteration for Serbian lanuage', () => {
 
 test('Should return transliteration for Tatar language', () => {
   const result = cyrillicToLatin(
-    'Дөньядан шагыйрь икәнеңне яшер, дустым, яшер.',
+    'Дөньядан шагыйрь икәнеңне яшер, дустым, яшер',
     'tat',
   );
-  expect(result).toBe('Dönyadan şağıyr ikäneñne yaşer, dustım, yaşer.');
+  expect(result).toBe('Dönyadan şağıyr ikäneñne yaşer, dustım, yaşer');
 });
 
-test('Should return transliteration in case of disambiguations in Tatar language', () => {
+test('Should return transliteration for Tatar language with disambiguations', () => {
   const result = cyrillicToLatin('Вәгъдә пакь', 'tat');
   expect(result).toBe('Wäğdä pak');
 });
@@ -114,11 +114,11 @@ test('Should return transliteration for Turkmen lanuage', () => {
 
 test('Should return transliteration for Interslavic language', () => {
   const result = cyrillicToLatin(
-    'Боли мнє срдце, когда виджу, како чловєк владаје коњами.',
+    'Боли мнє срдце, когда виджу, како чловєк владаје коњами',
     'isv',
   );
   expect(result).toBe(
-    'Boli mně srdce, kogda vidžu, kako člověk vladaje konjami.',
+    'Boli mně srdce, kogda vidžu, kako člověk vladaje konjami',
   );
 });
 
@@ -128,4 +128,9 @@ test('Should return transliteration for ISO 9 standard', () => {
     'iso9',
   );
   expect(result).toBe('Ćirilica ǰe izvedena iz grčkog unciǰala');
+});
+
+test('Should return transliteration for Bashkir lanuage as ISO 9 standard', () => {
+  const result = cyrillicToLatin('Беҙҙең баҡсала төрлө сәскәләр үҫә');
+  expect(result).toBe('Bez̧z̧eņ baǩsala tôrlô sa̋ska̋la̋r ùşa̋');
 });

@@ -6,22 +6,25 @@ Convert Cyrillic characters to Latin characters (transliteration).
 
 Default transliteration works according to **[ISO 9:1995](https://en.wikipedia.org/wiki/ISO_9)** regardless of the language.
 
-However, ISO 9 is rarely used in practice because it has unusual diacritical letters. Thus:
+The package also supports language-specific [romanization](https://en.wikipedia.org/wiki/Romanization) systems and conversion to established or proposed Latin-script orthographies:
 
-- [Gaj's Latin alphabet transliteration](https://en.wikipedia.org/wiki/Gaj%27s_Latin_alphabet) is supported for the **Serbian, Macedonian, and Montenegrin** alphabets;
-- The **Azerbaijani** transliteration uses the contemporary form of the grapheme [schwa](<https://en.wikipedia.org/wiki/Schwa_(letter)>) instead of A-[diaeresis](<https://en.wikipedia.org/wiki/Diaeresis_(diacritic)>) (1992);
-- The _-ia_ exception at the end of a word is supported for **Bulgarian** transliteration;
-- The **Interslavic** (medžuslovjansky) transliteration is based on the [official orthography’s](http://steen.free.fr/interslavic/orthography.html) correspondence between letters.
-- The **Kazakh** transliteration follows the [Decree of the President of the Republic of Kazakhstan dated October 26, 2017, No. 569](https://academy-gp.kz/?p=9661&lang=en), 2021 revision;
-- The [MNS 5217:2012](https://fr.wikipedia.org/wiki/MNS_5217:2012) standard is supported for the **Mongolian** Cyrillic alphabet;
-- For **Russian and Belarusian**, [GOST 7.79-2000 (B)](https://en.wikipedia.org/wiki/GOST_7.79-2000) is used;
-- An additional [ALA-LC romanization](https://en.wikipedia.org/wiki/ALA-LC_romanization_for_Russian) system is supported for Russian;
-- The **Turkmen** transliteration uses contemporary conventional letter symbols (1999);
-- The **Tatar** transliteration uses a table from the Law on the use of the Tatar language as the state language of the Republic of Tatarstan (2012);
-- The **Ukrainian** Cyrillic alphabet is transliterated into Latin by the Ukrainian national system based on [BGN/PCGN 2019](https://en.wikipedia.org/wiki/BGN/PCGN_romanization);
-- For **Uzbek** romanization, the [Latin-based alphabet](https://en.wikipedia.org/wiki/Uzbek_alphabet#Modern_Latin_alphabet) is used (proposed version from 2023).
+- **Serbian** and **Montenegrin** Cyrillic texts are converted into their corresponding Latin-script orthographies based on [Gaj's Latin alphabet](https://en.wikipedia.org/wiki/Gaj%27s_Latin_alphabet).
+- **Macedonian** romanization follows an adapted version of Gaj's Latin alphabet.
+- **Azerbaijani** Cyrillic texts are converted into the modern Latin alphabet, which uses the letter [Ə (schwa)](<https://en.wikipedia.org/wiki/Schwa_(letter)>) instead of Ä (A with diaeresis), following the 1992 revision.
+- **Bulgarian** romanization incorporates the orthographic rule according to which word-final _-ия_ is rendered as _-ia_ rather than _-iya_.
+- **Interslavic** (medžuslovjansky) Cyrillic texts are converted into Latin script according to the letter correspondences defined in the [official orthography](http://steen.free.fr/interslavic/orthography.html).
+- **Kazakh** romanization follows the 2021 proposal for the Latin alphabet, developed as part of the script reform initiated by the [Presidential Decree No. 569 of October 26, 2017](https://academy-gp.kz/?p=9661&lang=en).
+- **Mongolian** romanization follows the [MNS 5217:2012](https://fr.wikipedia.org/wiki/MNS_5217:2012) national standard.
+- **Russian** and **Belarusian** romanization follows [GOST 7.79-2000, System B](https://en.wikipedia.org/wiki/GOST_7.79-2000).
+- An additional [ALA-LC romanization system](https://en.wikipedia.org/wiki/ALA-LC_romanization_for_Russian) is available for **Russian**.
+- **Turkmen** Cyrillic texts are converted into the modern Latin alphabet, following the 1999 revision.
+- **Tatar** romanization follows the letter correspondences established by the 2012 Law on the Use of the Tatar Language as the State Language of the Republic of Tatarstan.
+- **Ukrainian** romanization follows the Ukrainian national romanization system, adopted by [BGN/PCGN in 2019](https://en.wikipedia.org/wiki/BGN/PCGN_romanization).
+- **Uzbek** romanization follows the proposed 2023 revision of the [Latin-based Uzbek alphabet](https://en.wikipedia.org/wiki/Uzbek_alphabet#Modern_Latin_alphabet).
 
-Be aware that the presented romanization rules are unsuitable for the transliteration of geographic names.
+For languages written in Cyrillic that do not have a dedicated, language-specific option, such as **Bashkir**, **Tajik** and **Kyrgyz**, the general-purpose ISO 9 transliteration system can be used instead.
+
+Please note that these romanization rules are not suitable for transliterating geographical names.
 
 ### Installation
 

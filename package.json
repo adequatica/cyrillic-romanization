@@ -1,6 +1,6 @@
 {
   "name": "cyrillic-romanization",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "description": "Convert Cyrillic characters to Latin characters (transliteration)",
   "keywords": [
     "ala-lc",
@@ -42,10 +42,10 @@
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "eslint": "10.17.0",
-    "globals": "17.12.0",
-    "prettier": "3.9.6",
+    "globals": "17.15.1",
+    "prettier": "3.10.3",
     "typescript": "5.9.3",
-    "typescript-eslint": "8.76.0",
+    "typescript-eslint": "8.77.0",
     "vitest": "5.1.2"
   },
   "scripts": {
